@@ -503,6 +503,27 @@ body.is-ready .shud{opacity:1}
 @keyframes letterLight{0%{color:#FFC53D;-webkit-text-stroke-color:#FFC53D;text-shadow:none}3%{color:#FFF4CF;-webkit-text-stroke-color:#fff;text-shadow:0 0 18px #FFE08A,0 0 42px rgba(255,197,61,.9)}9%{color:#FFC53D;-webkit-text-stroke-color:#FFC53D;text-shadow:0 0 6px rgba(255,197,61,.4)}14%,100%{color:#FFC53D;-webkit-text-stroke-color:#FFC53D;text-shadow:none}}
 .foot__h{color:var(--gold)!important;font-family:var(--f-m)!important;font-weight:400!important}
 
+/* ===================== performance ===================== */
+.lensbox:not(.is-live)::before,.lensbox:not(.is-live) .lens__scan,.lensbox:not(.is-live) .lens__ring,.lensbox:not(.is-live) .lens__ring::before,
+.foot:not(.is-live) .fl,.ticker:not(.is-live) .ticker__track,.reel:not(.is-live) .reel__track,.hero:not(.is-live) .rec,.reviews:not(.is-live) .rv__spin{animation-play-state:paused}
+.yrs__ph{backface-visibility:hidden}
+.is-touch .grain{display:none}
+.is-touch .ac__arrow,.is-touch .rv__cap,.is-touch .tool{backdrop-filter:none;-webkit-backdrop-filter:none}
+.is-touch .rv__cap{background:rgba(7,8,10,.85)}
+.is-touch .ac__arrow{background:rgba(13,14,18,.85)}
+.is-touch .yrs__ph img{box-shadow:none}
+.is-touch .yrs__ph::after{display:none}
+.is-touch .yrs__title .ch{filter:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.is-touch .quote{filter:none}
+.is-touch .fb__txt{filter:none}
+.is-touch .fb__txt .fl{animation-name:letterLightLite}
+@keyframes letterLightLite{0%,14%,100%{color:#FFC53D}4%{color:#FFF4CF}}
+.is-touch .lensbox::before{display:none}
+.is-touch .lens__ring{animation:none}
+.is-touch .lens__scan{mix-blend-mode:normal}
+.is-touch .ticker{box-shadow:none}
+.is-touch .album3d__cover{box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.45)}
+
 @media (max-width:1000px){
   .nav__links{display:none}
   .hero{flex-direction:column;align-items:stretch;padding-top:0}
@@ -578,3 +599,14 @@ body.is-ready .shud{opacity:1}
   .hero h1 .ln,.hero__lede,.hero__act,.hero__facts,.hero .kicker{opacity:1}
   .hero__ph{clip-path:none}
 }
+
+/* album page curl on phones and tablets */
+.sbook{touch-action:none}
+.sbook .cpage{position:absolute;inset:0;will-change:clip-path;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.cflap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;display:none;transform-origin:0 0;pointer-events:none;overflow:hidden;will-change:transform,clip-path;background:linear-gradient(90deg,#EFE9DF,#F7F3EC)}
+.cflap--hard{background:linear-gradient(160deg,#4A3D33,#2E2520)}
+.cunder{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.cstrip{position:absolute;left:0;top:0;height:80px;transform-origin:0 0;pointer-events:none}
+.cstrip--cur{z-index:7;opacity:0;background:linear-gradient(to bottom,transparent 0,rgba(40,28,18,.10) 30%,rgba(40,28,18,.32) 50%,transparent 50%)}
+.cstrip--flap{background:linear-gradient(to bottom,transparent 50%,rgba(40,28,18,.30) 50%,rgba(255,255,255,.22) 60%,rgba(40,28,18,.06) 78%,transparent 100%)}
+.cstrip--under{opacity:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.18) 65%,transparent 100%)}
